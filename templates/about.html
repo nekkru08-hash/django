@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us — FC Green Field</title>
+    <link rel="icon" type="image/png" href="{% static 'images/FC_Green_Field_logo.png' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="imaes">
+        <img class="lj" src="{% static 'images/FC_Green_Field_logo.png' %}" alt="FC Green Field logo">
+        <span class="brand">FC <b>Green Field</b></span>
+    </div>
+
+    <div class="con">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'stats' %}">Statistic</a>
+        <a href="{% url 'team' %}">Team</a>
+    </div>
+
+    <div class="aboutus">
+        <div class="dost">
+            <h1 class="ee">Our Achievements</h1>
+            <p class="p1">League Champions — 2 titles (2019, 2023)</p>
+            <p class="p2">National Cup Winners — 2021</p>
+            <p class="p3">Super Cup Winners — 2024</p>
+            <p class="p4">Youth Academy Champions — 3 seasons in a row</p>
+            <p class="p5">Fair Play Award — best discipline in the league, 2022</p>
+        </div>
+    </div>
+
+    <div class="adres">
+        <h1 class="hh1">Visit Us</h1>
+        <p class="hh2">Central Stadium, 1 Sportivnaya St.</p>
+        <p class="hh3">Training sessions: Mon – Sat, 9:00 – 18:00 · Matchday gates open 1 hour before kick-off</p>
+    </div>
+</body>
+</html>

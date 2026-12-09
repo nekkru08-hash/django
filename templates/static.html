@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistic</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+<body>
+    
+    <div class="stats">
+        <div class="">
+            <p class="p1">Our Recent Match Results</p>
+            <p class="wins"> Wins: {{wins}}</p>
+            <p class="draws"> Draws: {{draws}}</p>
+            <p class="loses"> Loses: {{loses}}</p>
+            <p class="points">Points: {{ point }}</p>
+            <p class="goals">Scored: {{ goals_for }} · Conceded: {{ goals_agents }}</p>
+        </div>
+            <p class="allmatchs"> {{matches|length}} matches played this month </p>
+        {% for i in matches %}
+            <p class="play1 {% if i.our_goals > i.their_goals %}win
+                {% elif i.our_goals < i.their_goals %}lose
+                {% else %}draw
+                {% endif %}">Againts: {{i.rival}}</p>
+            <p class="play2">Our goals: {{i.our_goals}}</p>
+            <p class="play3">Their goals: {{i.their_goals}} </p>
+        {% empty %}
+            <p class="notf"> No matches played yet</p>
+        {% endfor %}
+    </div>
+
+    <div class="uii">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'team' %}">Team</a>
+        <a href="{% url 'about' %}">About us</a>
+    </div>  
+
+</body>
+</html>

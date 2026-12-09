@@ -1,0 +1,1097 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap");
+
+/* ===== Shared by all pages ===== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0 16px 60px;
+    min-height: 100vh;
+    font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
+    color: #f1f5f1;
+    background-color: #0b1a10;
+    /* lawn stripes (site background) */
+    background-image:
+        repeating-linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.025) 0 80px,
+            transparent 80px 160px
+        ),
+        radial-gradient(circle at top, #14361f 0%, #0b1a10 70%);
+    background-attachment: fixed;
+}
+
+/* =====================================================
+   SQUAD PAGE (team.html)
+   Applies only where the .cont block exists
+   ===================================================== */
+
+/* ===== Menu ===== */
+.urles {
+    max-width: 960px;
+    margin: 0 auto 32px;
+    padding: 16px 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.urles a {
+    padding: 8px 18px;
+    color: #e8e8e8;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: 1px solid rgba(46, 204, 113, 0.4);
+    border-radius: 20px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.urles a:hover {
+    background: #2ecc71;
+    color: #1a1a1a;
+}
+
+/* ===== Headings ===== */
+.obwsostav,
+.osnovnoy,
+.zapasnoy {
+    max-width: 960px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    color: #ffffff;
+    text-transform: uppercase;
+}
+
+.obwsostav {
+    margin-top: 0;
+    margin-bottom: 36px;
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.osnovnoy,
+.zapasnoy {
+    margin-bottom: 16px;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #cfcfcf;
+}
+
+.zapasnoy {
+    margin-top: 48px;
+}
+
+/* ===== Pitch (starting lineup) ===== */
+.cont {
+    position: relative;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 48px 32px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    justify-items: center;
+    gap: 36px 16px;
+    overflow: hidden;
+    /* dark green striped lawn */
+    background-color: #1e5631;
+    background-image: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.035) 0 60px,
+        transparent 60px 120px
+    );
+    /* pitch border */
+    border: 2px solid rgba(255, 255, 255, 0.75);
+    border-radius: 16px;
+    box-shadow:
+        inset 0 0 0 10px #1e5631,
+        inset 0 0 0 12px rgba(255, 255, 255, 0.35),
+        0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* halfway line */
+.cont::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.6);
+    pointer-events: none;
+}
+
+/* centre circle */
+.cont::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 140px;
+    height: 140px;
+    transform: translate(-50%, -50%);
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* ===== Bench (substitutes) ===== */
+.cont1 {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 28px 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    justify-items: center;
+    gap: 28px 12px;
+    background: #2a2a2a;
+    border: 1px solid #3a3a3a;
+    border-radius: 16px;
+}
+
+/* ===== Player card =====
+   .player — class from the brief, .infa — class currently used in the HTML */
+.player,
+.infa {
+    position: relative;
+    z-index: 1; /* above the pitch markings */
+    width: 100%;
+    max-width: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    cursor: default;
+}
+
+/* number — big circle instead of a photo */
+.number {
+    order: 1;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: 800;
+    color: #ffffff;
+    background: #333333;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.player:hover .number,
+.infa:hover .number {
+    transform: scale(1.12);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+}
+
+/* name — under the circle, 1–2 lines */
+.name {
+    order: 2;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #ffffff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* position — small, grey */
+.position {
+    order: 3;
+    margin-top: 3px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #b5b5b5;
+}
+
+/* goals — green pill at the circle's top-right corner */
+.goals {
+    order: 4;
+    position: absolute;
+    top: -6px;
+    left: calc(50% + 16px);
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.5;
+    white-space: nowrap;
+    color: #0f2a17;
+    background: #2ecc71;
+    border-radius: 999px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    z-index: 2;
+}
+
+.goals::before {
+    content: "⚽ ";
+}
+
+/* ===== Substitutes — smaller ===== */
+.cont1 .number {
+    width: 52px;
+    height: 52px;
+    font-size: 21px;
+    background: #3a3a3a;
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.cont1 .name {
+    font-size: 13px;
+}
+
+.cont1 .goals {
+    left: calc(50% + 12px);
+    font-size: 10px;
+}
+
+/* ===== Phones: 3 columns, 2 on very narrow screens ===== */
+@media (max-width: 600px) {
+    .obwsostav {
+        font-size: 26px;
+    }
+
+    .cont {
+        padding: 32px 12px;
+        gap: 28px 6px;
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .cont1 {
+        padding: 22px 10px;
+        gap: 22px 6px;
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .cont::after {
+        width: 90px;
+        height: 90px;
+    }
+
+    .name {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 380px) {
+    .cont,
+    .cont1 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* =====================================================
+   HOME PAGE (home.html)
+   All rules below apply only where
+   the .a block exists — i.e. only on the home page.
+   ===================================================== */
+
+body:has(> .a) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
+    text-align: center;
+}
+
+/* small logo — top-left corner */
+.imaes {
+    position: absolute;
+    top: 20px;
+    left: 24px;
+    z-index: 10;
+}
+
+.imaes .lj {
+    display: block;
+    width: 52px;
+    height: auto;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
+    transition: transform 0.25s, filter 0.25s;
+}
+
+.imaes .lj:hover {
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 12px rgba(46, 204, 113, 0.6));
+}
+
+/* club name next to the corner logo — same style as the big .club title */
+.imaes {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.imaes .brand {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    line-height: 1;
+    white-space: nowrap;
+    color: #ffffff;
+    text-shadow: 0 0 14px rgba(46, 204, 113, 0.5);
+}
+
+.imaes .brand b {
+    font-weight: 800;
+    color: #2ecc71;
+}
+
+/* big logo — centre, above the club name */
+.images {
+    margin-bottom: 22px;
+}
+
+.images .jj {
+    display: block;
+    width: 170px;
+    height: auto;
+    margin: 0 auto;
+    filter:
+        drop-shadow(0 0 28px rgba(46, 204, 113, 0.35))
+        drop-shadow(0 12px 22px rgba(0, 0, 0, 0.55));
+    animation: logo-float 4s ease-in-out infinite;
+}
+
+@keyframes logo-float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .images .jj {
+        animation: none;
+    }
+}
+
+/* club name — large */
+.club {
+    margin: 0 0 12px;
+    font-size: clamp(36px, 8vw, 72px);
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    line-height: 1.05;
+    color: #ffffff;
+    text-shadow: 0 0 28px rgba(46, 204, 113, 0.5);
+}
+
+/* slogan — medium, green */
+.slogan {
+    margin: 0 0 10px;
+    font-size: clamp(18px, 3.5vw, 26px);
+    font-weight: 600;
+    color: #2ecc71;
+}
+
+/* address — small, muted */
+.address {
+    margin: 0 0 40px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: #8fa898;
+}
+
+.address::before {
+    content: "📍 ";
+}
+
+/* menu — centred row of buttons */
+.a {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.a a {
+    min-width: 160px;
+    padding: 14px 28px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #ffffff;
+    background: rgba(46, 204, 113, 0.08);
+    border: 2px solid #2ecc71;
+    border-radius: 30px;
+    transition: background 0.25s, color 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+
+.a a:hover {
+    color: #0b1a10;
+    background: #2ecc71;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(46, 204, 113, 0.4);
+}
+
+/* phone — buttons stacked in a column */
+@media (max-width: 600px) {
+    body:has(> .a) {
+        padding-top: 90px;   /* room for the corner logo */
+    }
+
+    .imaes {
+        top: 14px;
+        left: 16px;
+    }
+
+    .imaes .lj {
+        width: 42px;
+    }
+
+    .imaes .brand {
+        font-size: 15px;
+        letter-spacing: 1.5px;
+    }
+
+    .images .jj {
+        width: 120px;
+    }
+
+    .a {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .a a {
+        min-width: 0;
+    }
+}
+
+/* =====================================================
+   STATISTICS PAGE (static.html)
+   In the shared site style: lawn, marked pitch,
+   same menu and headings as on team.
+   Everything starts with .stats (except the .uii menu).
+   ===================================================== */
+
+/* background — same lawn as home and team (comes from body);
+   move the menu to the top (it is at the bottom in the HTML) */
+body:has(> .stats) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ===== Menu — like .urles on team ===== */
+.uii {
+    order: -1;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto 32px;
+    padding: 16px 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1px solid rgba(46, 204, 113, 0.2);
+}
+
+.uii a {
+    padding: 8px 20px;
+    color: #e8f5ec;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: 1px solid rgba(46, 204, 113, 0.4);
+    border-radius: 20px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.uii a:hover {
+    background: #2ecc71;
+    color: #0b1a10;
+}
+
+/* ===== Whole page: 3-column grid =====
+   Each match = .play1 + .play2 + .play3 → one table row */
+.stats {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    row-gap: 10px;
+    color: #ffffff;
+}
+
+.stats p {
+    margin: 0;
+}
+
+/* ===== Summary block — football pitch, like .cont on team =====
+   .summary — in case the class is added; for now the first div is used */
+.stats .summary,
+.stats > div:first-child {
+    grid-column: 1 / -1;
+    position: relative;
+    margin-bottom: 36px;
+    padding: 28px 28px 32px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    overflow: hidden;
+    background-color: #1e5631;
+    background-image: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.035) 0 60px,
+        transparent 60px 120px
+    );
+    border: 2px solid rgba(255, 255, 255, 0.75);
+    border-radius: 16px;
+    box-shadow:
+        inset 0 0 0 10px #1e5631,
+        inset 0 0 0 12px rgba(255, 255, 255, 0.35),
+        0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* centre circle marking */
+.stats .summary::after,
+.stats > div:first-child::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 140px;
+    height: 140px;
+    transform: translate(-50%, -50%);
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* ===== Headings — like on team ===== */
+.stats .p1 {
+    grid-column: 1 / -1;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 8px;
+    padding-bottom: 14px;
+    text-align: center;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #ffffff;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+    text-shadow: 0 0 18px rgba(46, 204, 113, 0.5);
+}
+
+.stats .allmatchs {
+    grid-column: 1 / -1;
+    margin-bottom: 8px;
+    padding: 10px 18px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #0b1a10;
+    background: #2ecc71;
+    border-radius: 8px;
+}
+
+/* ===== Summary cards ===== */
+.stats .wins,
+.stats .draws,
+.stats .loses,
+.stats .points,
+.stats .goals {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100px;
+    padding: 16px 10px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.3;
+    color: #ffffff;
+    background: rgba(11, 26, 16, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-top: 4px solid #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    transition: transform 0.2s;
+}
+
+.stats .wins:hover,
+.stats .draws:hover,
+.stats .loses:hover,
+.stats .points:hover,
+.stats .goals:hover {
+    transform: translateY(-4px);
+}
+
+.stats .wins  { border-top-color: #2ecc71; }
+.stats .draws { border-top-color: #f1c40f; }
+.stats .loses { border-top-color: #e74c3c; }
+
+/* points — the main card */
+.stats .points {
+    font-size: 30px;
+    color: #0b1a10;
+    background: #2ecc71;
+    border-color: #2ecc71;
+    border-top-color: #ffffff;
+    box-shadow: 0 6px 24px rgba(46, 204, 113, 0.45);
+}
+
+/* scored / conceded — reset the "pill" style from the team page */
+.stats .goals {
+    order: 0;
+    top: auto;
+    left: auto;          /* otherwise the card is pushed right, off the pitch */
+    white-space: normal;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.stats .goals::before {
+    content: none;
+}
+
+/* ===== Match list — scoreboard =====
+   .play1 — opponent, .play2 — our goals, .play3 — their goals */
+.stats .play1,
+.stats .play2,
+.stats .play3 {
+    display: flex;
+    align-items: center;
+    padding: 16px 18px;
+    font-size: 15px;
+    background: rgba(20, 54, 31, 0.85);
+    border-top: 1px solid rgba(46, 204, 113, 0.25);
+    border-bottom: 1px solid rgba(46, 204, 113, 0.25);
+    transition: background 0.2s;
+}
+
+.stats .play1 {
+    font-weight: 700;
+    color: #ffffff;
+    border-left: 5px solid #2ecc71;
+    border-radius: 12px 0 0 12px;
+}
+
+.stats .play2 {
+    justify-content: center;
+    font-weight: 700;
+    color: #2ecc71;
+}
+
+.stats .play3 {
+    justify-content: center;
+    color: #c9d6cd;
+    border-right: 1px solid rgba(46, 204, 113, 0.25);
+    border-radius: 0 12px 12px 0;
+}
+
+/* hover — highlights the whole match row */
+.stats .play1:hover,
+.stats .play1:hover + .play2,
+.stats .play1:hover + .play2 + .play3,
+.stats .play1:has(+ .play2:hover),
+.stats .play2:hover,
+.stats .play2:hover + .play3,
+.stats .play1:has(+ .play2 + .play3:hover),
+.stats .play2:has(+ .play3:hover),
+.stats .play3:hover {
+    background: rgba(30, 86, 49, 0.95);
+}
+
+/* ===== Match result: win / loss / draw =====
+   Works when .play1 has the class win, lose or draw
+   (computed in the template with {% if %}). */
+
+/* icon in a circle left of the opponent */
+.stats .play1.win::before,
+.stats .play1.lose::before,
+.stats .play1.draw::before {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    margin-right: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1;
+    border-radius: 50%;
+}
+
+/* win — green check mark, green line */
+.stats .play1.win::before {
+    content: "✓";
+    color: #0b1a10;
+    background: #2ecc71;
+    box-shadow: 0 0 10px rgba(46, 204, 113, 0.6);
+}
+
+.stats .play1.win {
+    border-left-color: #2ecc71;
+}
+
+/* loss — red cross, red row */
+.stats .play1.lose::before {
+    content: "✕";
+    color: #ffffff;
+    background: #e74c3c;
+    box-shadow: 0 0 10px rgba(231, 76, 60, 0.6);
+}
+
+.stats .play1.lose,
+.stats .play1.lose + .play2,
+.stats .play1.lose + .play2 + .play3 {
+    background: rgba(60, 20, 20, 0.85);
+    border-top-color: rgba(231, 76, 60, 0.35);
+    border-bottom-color: rgba(231, 76, 60, 0.35);
+}
+
+.stats .play1.lose {
+    border-left-color: #e74c3c;
+}
+
+.stats .play1.lose + .play2 {
+    color: #ff8a80;
+}
+
+.stats .play1.lose + .play2 + .play3 {
+    border-right-color: rgba(231, 76, 60, 0.35);
+}
+
+.stats .play1.lose:hover,
+.stats .play1.lose:hover + .play2,
+.stats .play1.lose:hover + .play2 + .play3,
+.stats .play1.lose:has(+ .play2:hover),
+.stats .play1.lose + .play2:hover,
+.stats .play1.lose + .play2:hover + .play3,
+.stats .play1.lose:has(+ .play2 + .play3:hover),
+.stats .play1.lose + .play2:has(+ .play3:hover),
+.stats .play1.lose + .play2 + .play3:hover {
+    background: rgba(90, 28, 28, 0.95);
+}
+
+/* draw — yellow "=" sign, yellow line */
+.stats .play1.draw::before {
+    content: "=";
+    color: #1a1a1a;
+    background: #f1c40f;
+}
+
+.stats .play1.draw {
+    border-left-color: #f1c40f;
+}
+
+.stats .play1.draw + .play2 {
+    color: #f1c40f;
+}
+
+/* empty */
+.stats .notf {
+    grid-column: 1 / -1;
+    padding: 30px 0;
+    text-align: center;
+    font-size: 16px;
+    color: #8fa898;
+}
+
+/* ===== Phones ===== */
+@media (max-width: 600px) {
+    /* summary — 2 per row, goals full width */
+    .stats .summary,
+    .stats > div:first-child {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 20px 14px 24px;
+    }
+
+    .stats .goals {
+        grid-column: 1 / -1;
+    }
+
+    .stats .p1 {
+        font-size: 19px;
+    }
+
+    .stats .wins,
+    .stats .draws,
+    .stats .loses {
+        font-size: 18px;
+        min-height: 80px;
+    }
+
+    .stats .points {
+        font-size: 24px;
+        min-height: 80px;
+    }
+
+    /* match: opponent on top, score below */
+    .stats {
+        grid-template-columns: 1fr 1fr;
+        row-gap: 0;
+    }
+
+    .stats .play1 {
+        grid-column: 1 / -1;
+        margin-top: 10px;
+        border-radius: 12px 12px 0 0;
+        border-left: 1px solid rgba(46, 204, 113, 0.25);
+        border-right: 1px solid rgba(46, 204, 113, 0.25);
+        border-top: 4px solid #2ecc71;
+    }
+
+    .stats .play2 {
+        border-left: 1px solid rgba(46, 204, 113, 0.25);
+        border-radius: 0 0 0 12px;
+        font-size: 14px;
+    }
+
+    .stats .play3 {
+        border-radius: 0 0 12px 0;
+        font-size: 14px;
+    }
+}
+
+/* =====================================================
+   ABOUT PAGE (about.html)
+   Applies only where the .aboutus block exists.
+   ===================================================== */
+
+/* corner logo + name: in the page flow on small screens,
+   top-left corner on wide screens (like on home) */
+body:has(> .aboutus) .imaes {
+    position: static;
+    justify-content: center;
+    margin: 20px auto 0;
+}
+
+@media (min-width: 1200px) {
+    body:has(> .aboutus) .imaes {
+        position: absolute;
+        margin: 0;
+    }
+}
+
+/* ===== Menu — same as on team / stats ===== */
+.con {
+    max-width: 900px;
+    margin: 0 auto 36px;
+    padding: 16px 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1px solid rgba(46, 204, 113, 0.2);
+}
+
+.con a {
+    padding: 8px 20px;
+    color: #e8f5ec;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: 1px solid rgba(46, 204, 113, 0.4);
+    border-radius: 20px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.con a:hover {
+    background: #2ecc71;
+    color: #0b1a10;
+}
+
+/* ===== Achievements — pitch-style block ===== */
+.aboutus {
+    max-width: 900px;
+    margin: 0 auto 32px;
+}
+
+.dost {
+    padding: 32px 32px 28px;
+    background-color: #1e5631;
+    background-image: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.035) 0 60px,
+        transparent 60px 120px
+    );
+    border: 2px solid rgba(255, 255, 255, 0.75);
+    border-radius: 16px;
+    box-shadow:
+        inset 0 0 0 10px #1e5631,
+        inset 0 0 0 12px rgba(255, 255, 255, 0.35),
+        0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+.dost .ee {
+    margin: 0 0 22px;
+    padding-bottom: 14px;
+    text-align: center;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #ffffff;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+    text-shadow: 0 0 18px rgba(46, 204, 113, 0.5);
+}
+
+/* each achievement — a row with an icon */
+.dost .p1,
+.dost .p2,
+.dost .p3,
+.dost .p4,
+.dost .p5 {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 10px;
+    padding: 14px 18px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+    background: rgba(11, 26, 16, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-left: 5px solid #2ecc71;
+    border-radius: 12px;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.dost .p5 {
+    margin-bottom: 0;
+}
+
+.dost .p1:hover,
+.dost .p2:hover,
+.dost .p3:hover,
+.dost .p4:hover,
+.dost .p5:hover {
+    transform: translateX(6px);
+    background: rgba(11, 26, 16, 0.92);
+}
+
+.dost .p1::before,
+.dost .p2::before,
+.dost .p3::before,
+.dost .p4::before,
+.dost .p5::before {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    background: rgba(46, 204, 113, 0.15);
+    border: 1px solid rgba(46, 204, 113, 0.5);
+    border-radius: 50%;
+}
+
+.dost .p1::before { content: "🏆"; }
+.dost .p2::before { content: "🥇"; }
+.dost .p3::before { content: "⭐"; }
+.dost .p4::before { content: "⚽"; }
+.dost .p5::before { content: "🤝"; }
+
+/* ===== Address box ===== */
+.adres {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 26px 30px;
+    text-align: center;
+    background: rgba(20, 54, 31, 0.85);
+    border: 1px solid rgba(46, 204, 113, 0.3);
+    border-top: 4px solid #2ecc71;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.adres .hh1 {
+    margin: 0 0 14px;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #ffffff;
+}
+
+.adres .hh2 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #2ecc71;
+}
+
+.adres .hh2::before {
+    content: "📍 ";
+}
+
+.adres .hh3 {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #8fa898;
+}
+
+.adres .hh3::before {
+    content: "🕘 ";
+}
+
+/* ===== Phones ===== */
+@media (max-width: 600px) {
+    .dost {
+        padding: 24px 16px 20px;
+    }
+
+    .dost .ee {
+        font-size: 22px;
+    }
+
+    .dost .p1,
+    .dost .p2,
+    .dost .p3,
+    .dost .p4,
+    .dost .p5 {
+        font-size: 14px;
+        padding: 12px 14px;
+    }
+
+    .adres {
+        padding: 22px 18px;
+    }
+
+    .adres .hh1 {
+        font-size: 20px;
+    }
+}

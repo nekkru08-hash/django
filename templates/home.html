@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FC Green Field</title>
+    <link rel="icon" type="image/png" href="{% static 'images/FC_Green_Field_logo.png' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <div class="imaes">
+        <img class="lj" src="{% static 'images/FC_Green_Field_logo.png' %}" alt="FC Green Field logo">
+        <span class="brand">FC <b>Green Field</b></span>
+    </div>
+    <div class="images">
+        <img class="jj" src="{% static 'images/FC_Green_Field_logo.png' %}" alt="FC Green Field logo">
+    </div>
+
+    <p class="club">FC Green Field</p>
+    <p class="slogan">One team — one heart</p>
+    <p class="address">Central Stadium, 1 Sportivnaya St.</p>
+    
+    <div class = 'a'>
+        <a href="{% url 'team' %}">Team</a>
+        <a href="{% url 'stats' %}">Statistic</a>
+        <a href="{% url 'about' %}">About us</a>
+    </div>
+</body>
+</html>
